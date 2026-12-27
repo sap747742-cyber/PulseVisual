@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="PulseVisual — общайся в своём ритме">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+<title>PulseVisual</title>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<main id="authView" class="auth-shell">
+ <section class="brand-panel"><div class="brand-mark">P<span>•</span></div><p class="eyebrow">YOUR SPACE. YOUR PULSE.</p><h1>Связь,<br><em>которая ближе.</em></h1><p class="muted">Личные сообщения в собственном ритме.</p><div class="orbital"><span></span><i></i><b></b></div></section>
+ <section class="auth-card">
+  <div class="mobile-brand">PULSE<span>VISUAL</span></div>
+  <div class="tabs"><button class="tab active" data-tab="login">Войти</button><button class="tab" data-tab="register">Создать аккаунт</button></div>
+  <form id="authForm">
+   <label id="nameLabel" class="hidden">Отображаемое имя<input id="displayName" maxlength="32" autocomplete="nickname" placeholder="Как тебя называть"></label>
+   <label>Логин<input id="username" required minlength="3" maxlength="20" autocomplete="username" placeholder="например, angel_7"></label>
+   <label>Пароль<input id="password" required type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="Минимум 8 символов"></label>
+   <button class="primary" type="submit" id="authSubmit">Войти <span>↗</span></button>
+   <p id="authError" class="error" role="alert"></p>
+  </form>
+  <p class="fineprint">Создавая аккаунт, используй уникальный пароль. Не сообщай его другим.</p>
+ </section>
+</main>
+<main id="appView" class="app-shell hidden">
+ <aside class="sidebar">
+  <header class="side-head"><div class="brand-mark small">P<span>•</span></div><div><strong>PulseVisual</strong><small>MESSENGER</small></div><button id="logout" class="icon-btn" title="Выйти">↗</button></header>
+  <div class="me-card"><div class="avatar" id="myAvatar">A</div><div class="me-copy"><strong id="myName">Профиль</strong><small id="myHandle">@user</small></div><span class="online-dot"></span></div>
+  <div class="search-wrap"><span>⌕</span><input id="searchUsers" placeholder="Найти пользователя"></div>
+  <div class="section-label">КОНТАКТЫ <span id="contactCount">0</span></div>
+  <div id="userList" class="user-list"><div class="empty-hint">Найди пользователя по логину</div></div>
+  <div class="sidebar-foot">PULSEVISUAL <span>•</span> PRIVATE SPACE</div>
+ </aside>
+ <section class="chat-area">
+  <div id="welcome" class="welcome"><div class="welcome-symbol">P<span>•</span></div><h2>Твой ритм общения</h2><p>Найди пользователя слева, чтобы начать диалог.</p></div>
+  <div id="chatPanel" class="chat-panel hidden">
+   <header class="chat-head"><div class="avatar" id="chatAvatar">?</div><div class="chat-person"><strong id="chatName">Диалог</strong><small id="chatStatus">PulseVisual</small></div><span class="secure-label">● ЛИЧНЫЙ ЧАТ</span></header>
+   <div id="messages" class="messages"><div class="date-chip">НАЧАЛО ДИАЛОГА</div></div>
+   <form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Написать сообщение..." aria-label="Сообщение"><button class="send-btn" type="submit" aria-label="Отправить">↑</button></form>
+  </div>
+ </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
