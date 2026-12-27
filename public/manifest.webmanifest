@@ -1,0 +1,9 @@
+{
+  "name": "PulseVisual",
+  "short_name": "PulseVisual",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "description": "Общайся в своём ритме"
+}
